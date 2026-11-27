@@ -35,12 +35,20 @@ export default async function ShowsPage() {
             All shows, bookings, and calendar management. Synced with NocoDB.
           </p>
         </div>
-        <Link
-          href="/admin/shows/new"
-          className="btn whitespace-nowrap"
-        >
-          Add show
-        </Link>
+        <div className="flex items-center gap-3">
+          <a
+            href="/api/shows.ics"
+            className="border border-[var(--line)] px-3 py-2 text-[0.62rem] uppercase tracking-[0.14em] hover:bg-ink hover:text-white"
+          >
+            Subscribe to calendar (iCal)
+          </a>
+          <Link
+            href="/admin/shows/new"
+            className="btn whitespace-nowrap"
+          >
+            Add show
+          </Link>
+        </div>
       </div>
 
       {shows.length === 0 ? (
@@ -74,9 +82,11 @@ export default async function ShowsPage() {
                   <td className="p-3">{show.act}</td>
                   <td className="p-3">
                     <span className={`border px-2 py-0.5 text-[0.58rem] uppercase tracking-[0.14em] ${
-                      show.status === 'confirmed' ? 'border-[var(--color-forest)] text-[var(--color-forest)]' :
-                      show.status === 'pending' ? 'border-[var(--color-sage)] text-[var(--color-sage)]' :
-                      'border-[var(--line)] text-fog'
+                      show.status === "confirmed"
+                        ? "border-[var(--color-forest)] text-[var(--color-forest)]"
+                        : show.status === "tentative"
+                        ? "border-[var(--color-sage)] text-[var(--color-sage)]"
+                        : "border-[var(--line)] text-fog"
                     }`}>
                       {show.status}
                     </span>
@@ -92,6 +102,7 @@ export default async function ShowsPage() {
           </table>
         </div>
       )}
+
     </div>
   );
 }

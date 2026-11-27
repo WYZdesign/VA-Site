@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requireAdmin } from "@/lib/auth";
+import { requireAdmin, requirePrivileged } from "@/lib/auth";
 import { query } from "@/lib/db";
 import { buildPerformanceContract } from "@/lib/contracts";
 
@@ -118,6 +118,70 @@ export async function saveAllContentAction(form: FormData): Promise<void> {
   revalidatePath("/");
   revalidatePath("/about");
 }
+
+export async function saveConnectionAction(form: FormData): Promise<void> {
+  const user = await requirePrivileged();
+  const provider = str(form, "provider");
+  if (!provider) return;
+
+  const { getProvider } = await import("@/lib/providers");
+  const providerDef = getProvider(provider);
+  if (!providerDef) return;
+
+  const config: Record<string, string> = {};
+  for (const field of providerDef.fields) {
+    const value = str(form, field.key);
+    if (field.required && !value) return;
+    config[field.key] = value;
+  }
+
+  const { upsertConnection } = await import("@/lib/connections");
+  await upsertConnection(provider, str(form, "label") || providerDef.label, config, user.id);
+
+  try {
+    await query(
+      "insert into activity (user_id, actor, action, entity) values ($1, $2, $3, $4)",
+      [user.id, user.name, "connection.save", "connections"]
+    );
+  } catch {}
+
+  revalidatePath("/admin/connections");
+}
+
+export async function deleteConnectionAction(form: FormData): Promise<void> {
+  const user = await requirePrivileged();
+  const provider = str(form, "provider");
+  if (!provider) return;
+
+  const { deleteConnection } = await import("@/lib/connections");
+  await deleteConnection(provider);
+
+  try {
+    await query(
+      "insert into activity (user_id, actor, action, entity) values ($1, $2, $3, $4)",
+      [user.id, user.name, "connection.delete", "connections"]
+    );
+  } catch {}
+
+  revalidatePath("/admin/connections");
+}
+
+export async function sendTestEmailAction(form: FormData): Promise<void> {
+  const user = await requirePrivileged();
+  const provider = str(form, "provider");
+  const email = str(form, "test_email");
+  if (!provider || !email) return;
+
+  const { sendTestEmail } = await import("@/lib/mail");
+  const result = await sendTestEmail(email, user.name);
+  if (!result.ok) throw new Error(result.error);
+
+  revalidatePath("/admin/connections");
+}
+
+/* -------------------------------------------------------------------------- */
+/* LOGISTICS                                                                  */
+/* -------------------------------------------------------------------------- */
 
 export async function createLogisticsAction(form: FormData): Promise<void> {
   await requireAdmin();

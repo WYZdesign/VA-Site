@@ -96,10 +96,17 @@ export function isPrivileged(user: User | null): boolean {
   return Boolean(user && (user.role === "owner" || user.role === "admin"));
 }
 
+export async function requirePrivileged(next = "/admin"): Promise<User> {
+  const user = await getCurrentUser();
+  if (!isPrivileged(user)) redirect("/login?next=" + encodeURIComponent(next));
+  return user as User;
+}
+
 export async function requireUser(next = "/account"): Promise<User> {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=" + encodeURIComponent(next));
-  return user;
+  const u: User = user;
+  return u;
 }
 
 export async function requireAdmin(next = "/admin"): Promise<User> {

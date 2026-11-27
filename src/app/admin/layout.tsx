@@ -17,6 +17,7 @@ const links: Array<[string, string]> = [
   ["Subscribers", "/admin/subscribers"],
   ["Content", "/admin/content"],
   ["Media", "/admin/media"],
+  ["Connections", "/admin/connections"],
   ["Shows", "/admin/shows"],
   ["Roster", "/admin/roster"],
 ];

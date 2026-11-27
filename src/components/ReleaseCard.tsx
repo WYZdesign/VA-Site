@@ -8,7 +8,7 @@ export function ReleaseCard({ release }: { release: Release }) {
       href={release.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block"
+      className="group block min-w-0"
     >
       <div className="duotone relative aspect-square w-full border border-[var(--line)]">
         <Image
@@ -19,8 +19,8 @@ export function ReleaseCard({ release }: { release: Release }) {
           className="object-cover"
         />
       </div>
-      <div className="mt-3 flex items-baseline justify-between gap-3">
-        <div>
+      <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+        <div className="min-w-0 break-words">
           <p className="text-sm font-medium">{release.title}</p>
           <p className="text-[0.68rem] uppercase tracking-[0.14em] muted">{release.artist}</p>
         </div>

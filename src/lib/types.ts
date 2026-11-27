@@ -119,3 +119,14 @@ export type Logistics = {
   notes: string | null;
   created_at: string;
 };
+
+export type Connection = {
+  id: string;
+  provider: string;
+  label: string;
+  status: string;
+  config: unknown;
+  connected_by: string | null;
+  updated_at: string;
+  created_at: string;
+};

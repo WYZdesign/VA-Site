@@ -57,6 +57,9 @@ export default async function ShowsPage() {
           Catch Vermont Avenue Records live across Los Angeles. Want the band at your
           event? <Link href="/book" className="underline">Book a date.</Link>
         </p>
+        <p className="mt-4">
+          <a href="/api/shows.ics" className="link-arrow">Subscribe to calendar (iCal)</a>
+        </p>
       </section>
 
       {upcoming.length === 0 ? (
