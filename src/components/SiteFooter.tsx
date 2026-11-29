@@ -63,12 +63,12 @@ export function SiteFooter() {
               <h3 className="mb-4 text-[0.65rem] font-semibold uppercase tracking-[0.28em] text-[var(--color-sage)]">
                 {col.title}
               </h3>
-              <ul className="space-y-2.5">
+              <ul className="space-y-1">
                 {col.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className="text-sm text-[rgba(244,241,232,0.66)] transition-colors hover:text-bone"
+                      className="inline-flex min-h-[44px] items-center py-2 text-sm text-[rgba(244,241,232,0.66)] transition-colors hover:text-bone"
                       {...(link.href.startsWith("http")
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}
@@ -105,8 +105,8 @@ export function SiteFooter() {
             &copy; {new Date().getFullYear()} Vermont Avenue Records
           </span>
           <div className="flex items-center gap-4">
-            <Link href="/privacy" className="hover:text-bone">Privacy</Link>
-            <Link href="/terms" className="hover:text-bone">Terms</Link>
+            <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-bone">Privacy</Link>
+            <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-bone">Terms</Link>
             <span>Est. Los Angeles, 2024</span>
           </div>
         </div>
