@@ -183,7 +183,7 @@ export default async function HomePage() {
               All releases
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-2 gap-5 lg:grid-cols-4">
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredReleases.map((release) => (
               <ReleaseItem key={release.url + release.cover} release={release} />
             ))}
