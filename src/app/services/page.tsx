@@ -3,13 +3,7 @@ import Link from "next/link";
 import { ActCard } from "@/components/ActCard";
 import { PageHero, SectionLabel } from "@/components/SectionLabel";
 import { acts } from "@/lib/content";
-
-export const metadata: Metadata = {
-  title: "Live Bands & DJs",
-  description:
-    "Book a DJ, soloist, duo, trio, quartet, quintet, DJ plus live combo, or the full Vermont Avenue Allstars for your event in Los Angeles.",
-  alternates: { canonical: "/services" },
-};
+import { getContent } from "@/lib/content-db";
 
 const steps = [
   {
@@ -26,7 +20,27 @@ const steps = [
   },
 ];
 
-export default function ServicesPage() {
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getContent();
+  return {
+    title: content["seo.services.title"] || "Live Bands & DJs",
+    description: content["seo.services.description"] || "Book a DJ, soloist, duo, trio, quartet, quintet, DJ plus live combo, or the full Vermont Avenue Allstars for your event in Los Angeles.",
+    alternates: { canonical: "/services" },
+  };
+}
+
+export default async function ServicesPage() {
+  const content = await getContent();
+  const djTitle = content["services.dj.title"] || "DJ Sets";
+  const djDesc = content["services.dj.description"] || "Curated sets for weddings, corporate events, and private parties. Genre-flexible, crowd-reading, seamless mixing.";
+  const djPricing = content["services.dj.pricing"] ? JSON.parse(content["services.dj.pricing"]) : { starting: 800, hourly: 150, deposit: 50 };
+  const bandTitle = content["services.band.title"] || "Full Band";
+  const bandDesc = content["services.band.description"] || "High-energy live band for weddings, festivals, and venues. 4-6 pieces. Custom setlists, professional sound.";
+  const bandPricing = content["services.band.pricing"] ? JSON.parse(content["services.band.pricing"]) : { starting: 2500, hourly: 300, deposit: 50 };
+  const soloTitle = content["services.solo.title"] || "Solo / Acoustic";
+  const soloDesc = content["services.solo.description"] || "Intimate solo or duo sets for ceremonies, cocktail hours, and small venues. Guitar + vocals, flexible repertoire.";
+  const soloPricing = content["services.solo.pricing"] ? JSON.parse(content["services.solo.pricing"]) : { starting: 500, hourly: 125, deposit: 50 };
+
   return (
     <>
       <PageHero
@@ -46,6 +60,38 @@ export default function ServicesPage() {
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {acts.map((act) => (
               <ActCard key={act.slug} act={act} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section border-y border-[var(--line)] bg-[var(--color-paper)]">
+        <div className="wrap">
+          <SectionLabel>Pricing</SectionLabel>
+          <h2 className="h2 mt-5">Transparent starting rates.</h2>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {[
+              { title: djTitle, desc: djDesc, pricing: djPricing, slug: "dj" },
+              { title: bandTitle, desc: bandDesc, pricing: bandPricing, slug: "full-band" },
+              { title: soloTitle, desc: soloDesc, pricing: soloPricing, slug: "solo" },
+            ].map((svc) => (
+              <Link
+                key={svc.slug}
+                href={"/services/" + svc.slug}
+                className="card flex flex-col border border-[var(--line)] bg-bone p-6 hover:border-forest hover:bg-ink hover:text-white transition-colors"
+              >
+                <span className="text-[0.6rem] font-semibold uppercase tracking-[0.24em] card-muted">{svc.title}</span>
+                <h3 className="h3 mt-2">{svc.title}</h3>
+                <p className="mt-2 text-sm card-muted">{svc.desc}</p>
+                <div className="mt-4 space-y-2 text-sm card-muted">
+                  <p>Starting: <span className="font-semibold text-bone">${svc.pricing.starting.toLocaleString()}</span></p>
+                  <p>Hourly after: <span className="font-semibold text-bone">${svc.pricing.hourly.toLocaleString()}/hr</span></p>
+                  <p>Deposit: <span className="font-semibold text-bone">{svc.pricing.deposit}%</span></p>
+                </div>
+                <span className="mt-auto pt-4 text-[0.64rem] font-semibold uppercase tracking-[0.16em] text-[var(--color-forest)]">
+                  View details →
+                </span>
+              </Link>
             ))}
           </div>
         </div>

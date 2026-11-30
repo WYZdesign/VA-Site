@@ -3,19 +3,27 @@ import Link from "next/link";
 import { PageHero, SectionLabel } from "@/components/SectionLabel";
 import { ReleaseItem } from "@/components/ReleaseItem";
 import { releases, site } from "@/lib/content";
+import { getContent } from "@/lib/content-db";
 
-export const metadata: Metadata = {
-  title: "Releases",
-  description:
-    "The Vermont Avenue Records catalog. Albums and singles from The LA Limes, The Dante's Inferno, Sophia Morrow, Ryan Washington, and Isaiah Harden.",
-  alternates: { canonical: "/releases" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const content = await getContent();
+  return {
+    title: content["seo.releases.title"] || "Releases",
+    description: content["seo.releases.description"] || "The Vermont Avenue Records catalog. Albums and singles from The LA Limes, The Dante's Inferno, Sophia Morrow, Ryan Washington, and Isaiah Harden.",
+    alternates: { canonical: "/releases" },
+  };
+}
 
-export default function ReleasesPage() {
+export default async function ReleasesPage() {
+  const content = await getContent();
+  const eyebrow = content["releases.eyebrow"] || "Releases";
+  const title = content["releases.title"] || "Our Releases";
+  const intro = content["releases.intro"] || "Every record on the label, from the first LA Limes session to the latest singles. Listen on Bandcamp or Spotify.";
+
   return (
     <>
       <PageHero
-        eyebrow="Releases"
+        eyebrow={eyebrow}
         title={
           <>
             The
@@ -23,7 +31,7 @@ export default function ReleasesPage() {
             <span className="serif text-[var(--color-sage)]">catalog.</span>
           </>
         }
-        intro="Every record on the label, from the first LA Limes session to the latest singles. Listen on Bandcamp or Spotify."
+        intro={intro}
       />
 
       <section className="section">
