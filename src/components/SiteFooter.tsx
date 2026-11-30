@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/lib/content";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
+import { getContent } from "@/lib/content-db";
 
 const columns = [
   {
@@ -41,7 +42,13 @@ const columns = [
   },
 ];
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const content = await getContent();
+  const eyebrow = content["footer.eyebrow"] || "Vermont Avenue Records";
+  const tagline = content["footer.tagline"] || "Independent record label and live music collective. Los Angeles, California.";
+  const copyright = (content["footer.copyright"] || "© {year} Vermont Avenue Records").replace("{year}", new Date().getFullYear().toString());
+  const established = content["footer.established"] || "Est. Los Angeles, 2024";
+
   return (
     <footer className="dark">
       <div className="wrap section-tight">
@@ -49,7 +56,7 @@ export function SiteFooter() {
           <div className="max-w-xl">
             <Logo size={56} />
             <p className="mt-5 max-w-sm text-sm text-[rgba(244,241,232,0.6)]">
-              Independent record label and live music collective. Los Angeles, California.
+              {tagline}
             </p>
           </div>
           <p className="font-serif text-2xl text-[var(--color-sage)] md:text-3xl">
@@ -102,12 +109,12 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-3 border-t border-[var(--line-invert)] pt-6 text-[0.68rem] uppercase tracking-[0.16em] text-[rgba(244,241,232,0.42)] sm:flex-row sm:items-center sm:justify-between">
           <span>
-            &copy; {new Date().getFullYear()} Vermont Avenue Records
+            {copyright}
           </span>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="inline-flex min-h-[44px] items-center hover:text-bone">Privacy</Link>
             <Link href="/terms" className="inline-flex min-h-[44px] items-center hover:text-bone">Terms</Link>
-            <span>Est. Los Angeles, 2024</span>
+            <span>{established}</span>
           </div>
         </div>
       </div>

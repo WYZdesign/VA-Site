@@ -94,9 +94,11 @@ const jsonLd = {
   sameAs: [site.bandcamp, site.instagram, site.facebook, site.youtube, site.tiktok],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const footer = await SiteFooter();
+
   return (
     <html lang="en" className={`${bodoni.variable} ${jost.variable} ${instrument.variable}`}>
       <body>
@@ -106,7 +108,7 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <Chrome header={<SiteHeader />} footer={<SiteFooter />}>
+        <Chrome header={<SiteHeader />} footer={footer}>
           {children}
         </Chrome>
         <GoogleAnalytics />
