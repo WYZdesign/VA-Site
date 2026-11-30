@@ -1,6 +1,6 @@
 import { site, about } from "./content";
 
-export type ContentType = "text" | "textarea" | "url" | "image";
+export type ContentType = "text" | "textarea" | "url" | "image" | "json";
 
 export type ContentField = {
   key: string;
@@ -97,6 +97,181 @@ export const CONTENT_FIELDS: ContentField[] = [
     type: "textarea",
     default:
       "Fair pay for artists. An inclusive room. Music that sounds like the people who made it. That is the standard we hold ourselves to.",
+  },
+  /* Services / Acts Pricing */
+  {
+    key: "services.dj.title",
+    label: "DJ Service Title",
+    group: "Services",
+    type: "text",
+    default: "DJ Sets",
+  },
+  {
+    key: "services.dj.description",
+    label: "DJ Service Description",
+    group: "Services",
+    type: "textarea",
+    default: "Curated sets for weddings, corporate events, and private parties. Genre-flexible, crowd-reading, seamless mixing.",
+  },
+  {
+    key: "services.dj.pricing",
+    label: "DJ Pricing (JSON: {starting, hourly, deposit})",
+    group: "Services",
+    type: "json",
+    default: '{"starting": 800, "hourly": 150, "deposit": 50}',
+    help: 'JSON object. Example: {"starting": 800, "hourly": 150, "deposit": 50}',
+  },
+  {
+    key: "services.band.title",
+    label: "Full Band Title",
+    group: "Services",
+    type: "text",
+    default: "Full Band",
+  },
+  {
+    key: "services.band.description",
+    label: "Full Band Description",
+    group: "Services",
+    type: "textarea",
+    default: "High-energy live band for weddings, festivals, and venues. 4-6 pieces. Custom setlists, professional sound.",
+  },
+  {
+    key: "services.band.pricing",
+    label: "Full Band Pricing (JSON: {starting, hourly, deposit})",
+    group: "Services",
+    type: "json",
+    default: '{"starting": 2500, "hourly": 300, "deposit": 50}',
+    help: 'JSON object. Example: {"starting": 2500, "hourly": 300, "deposit": 50}',
+  },
+  {
+    key: "services.solo.title",
+    label: "Solo/Acoustic Title",
+    group: "Services",
+    type: "text",
+    default: "Solo / Acoustic",
+  },
+  {
+    key: "services.solo.description",
+    label: "Solo/Acoustic Description",
+    group: "Services",
+    type: "textarea",
+    default: "Intimate solo or duo sets for ceremonies, cocktail hours, and small venues. Guitar + vocals, flexible repertoire.",
+  },
+  {
+    key: "services.solo.pricing",
+    label: "Solo/Acoustic Pricing (JSON: {starting, hourly, deposit})",
+    group: "Services",
+    type: "json",
+    default: '{"starting": 500, "hourly": 125, "deposit": 50}',
+    help: 'JSON object. Example: {"starting": 500, "hourly": 125, "deposit": 50}',
+  },
+  /* Footer Content */
+  {
+    key: "footer.eyebrow",
+    label: "Footer eyebrow",
+    group: "Footer",
+    type: "text",
+    default: "Vermont Avenue Records",
+  },
+  {
+    key: "footer.tagline",
+    label: "Footer tagline",
+    group: "Footer",
+    type: "textarea",
+    default: "Independent record label and live music collective. Los Angeles, California.",
+  },
+  {
+    key: "footer.copyright",
+    label: "Footer copyright line",
+    group: "Footer",
+    type: "text",
+    default: "© {year} Vermont Avenue Records",
+  },
+  {
+    key: "footer.established",
+    label: "Footer established line",
+    group: "Footer",
+    type: "text",
+    default: "Est. Los Angeles, 2024",
+  },
+  /* SEO Meta */
+  {
+    key: "seo.home.title",
+    label: "Home - SEO Title",
+    group: "SEO",
+    type: "text",
+    default: "Vermont Avenue Records — Independent Label & Live Music Collective, Los Angeles",
+  },
+  {
+    key: "seo.home.description",
+    label: "Home - SEO Description",
+    group: "SEO",
+    type: "textarea",
+    default: "Independent record label and live music collective based in Los Angeles. Book DJ sets, full bands, and solo acts. New releases, roster, and events.",
+  },
+  {
+    key: "seo.about.title",
+    label: "About - SEO Title",
+    group: "SEO",
+    type: "text",
+    default: "About Vermont Avenue Records — Our Story & Mission",
+  },
+  {
+    key: "seo.about.description",
+    label: "About - SEO Description",
+    group: "SEO",
+    type: "textarea",
+    default: "Learn about Vermont Avenue Records: our mission, founder story, and commitment to fair pay for artists and inclusive spaces.",
+  },
+  {
+    key: "seo.releases.title",
+    label: "Releases - SEO Title",
+    group: "SEO",
+    type: "text",
+    default: "Releases — Vermont Avenue Records",
+  },
+  {
+    key: "seo.releases.description",
+    label: "Releases - SEO Description",
+    group: "SEO",
+    type: "textarea",
+    default: "Browse all Vermont Avenue Records releases: vinyl, digital, and merch. New music from our roster of artists.",
+  },
+  {
+    key: "seo.services.title",
+    label: "Services - SEO Title",
+    group: "SEO",
+    type: "text",
+    default: "Book a DJ, Band, or Solo Act — Vermont Avenue Records",
+  },
+  {
+    key: "seo.services.description",
+    label: "Services - SEO Description",
+    group: "SEO",
+    type: "textarea",
+    default: "Book live music for your event: DJ sets, full bands, solo/acoustic acts. Transparent pricing, professional musicians, Los Angeles based.",
+  },
+  /* Releases Page */
+  {
+    key: "releases.eyebrow",
+    label: "Releases page eyebrow",
+    group: "Releases",
+    type: "text",
+    default: "Catalog",
+  },
+  {
+    key: "releases.title",
+    label: "Releases page title",
+    group: "Releases",
+    type: "text",
+    default: "Our Releases",
+  },
+  {
+    key: "releases.intro",
+    label: "Releases page intro",
+    group: "Releases",
+    type: "textarea",
+    default: "Vinyl, digital, and merch from the Vermont Avenue Records roster.",
   },
 ];
 

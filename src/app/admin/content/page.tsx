@@ -58,6 +58,14 @@ export default async function AdminContentPage() {
                       rows={3}
                       className="field mt-2"
                     />
+                  ) : field.type === "json" ? (
+                    <textarea
+                      name={field.key}
+                      defaultValue={current}
+                      rows={4}
+                      className="field mt-2 font-mono text-sm"
+                      spellCheck={false}
+                    />
                   ) : field.type === "image" ? (
                     <div className="mt-2">
                       <MediaPicker name={field.key} defaultValue={current} />
