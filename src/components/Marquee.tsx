@@ -13,7 +13,6 @@ function Group() {
         <span key={item} className="marquee-item">
           {item}
           <span className="marquee-star" aria-hidden="true">
-            &#10022;
           </span>
         </span>
       ))}

@@ -17,6 +17,15 @@ export default async function AdminSubscribersPage() {
         <p className="mt-2 text-sm muted">Everyone who joined the block list.</p>
       </div>
 
+      <div className="flex gap-3 mb-4">
+        <a
+          href="/api/admin/subscribers/export"
+          className="btn btn-ghost text-sm"
+        >
+          Export CSV
+        </a>
+      </div>
+
       <form
         action={addSubscriberAction}
         className="grid gap-3 border border-[var(--line)] bg-bone p-5 sm:grid-cols-3"

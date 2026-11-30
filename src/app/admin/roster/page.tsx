@@ -37,12 +37,20 @@ export default async function RosterPage() {
             All musicians, crew, and contacts. Synced with NocoDB.
           </p>
         </div>
-        <Link
-          href="/admin/roster/new"
-          className="btn whitespace-nowrap"
-        >
-          Add member
-        </Link>
+        <div className="flex gap-3 flex-wrap">
+          <a
+            href="/api/admin/roster/export"
+            className="btn btn-ghost text-sm"
+          >
+            Export CSV
+          </a>
+          <Link
+            href="/admin/roster/new"
+            className="btn whitespace-nowrap"
+          >
+            Add member
+          </Link>
+        </div>
       </div>
 
       {roster.length === 0 ? (

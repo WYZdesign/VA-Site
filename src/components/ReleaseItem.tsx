@@ -40,7 +40,7 @@ export function ReleaseItem({ release }: { release: Release }) {
             <button
               type="button"
               onClick={() => setOpen((value) => !value)}
-              className="border border-[var(--line)] px-2 py-0.5 text-[0.54rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-forest hover:text-bone"
+              className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-[var(--line)] px-3 py-0.5 text-[0.54rem] font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-forest hover:text-bone"
               aria-expanded={open}
             >
               {open ? "Close" : "Play"}
